@@ -229,12 +229,20 @@ fn test_filter_antigravity_and_ide_targets() {
             url: "http://127.0.0.1:3000/".into(),
             web_socket_debugger_url: "ws://127.0.0.1:9222/devtools/page/5".into(),
         },
+        CdpTarget {
+            id: "6".into(),
+            target_type: "page".into(),
+            title: "Task - Project - Antigravity".into(),
+            url: "http://127.0.0.1:50650/c/231d2f34-cda9-4e75-b35c-42b8425f241b?project=abc".into(),
+            web_socket_debugger_url: "ws://127.0.0.1:9222/devtools/page/6".into(),
+        },
     ];
     let filtered = filter_antigravity_pages(targets);
-    assert_eq!(filtered.len(), 3);
+    assert_eq!(filtered.len(), 4);
     assert_eq!(filtered[0].id, "1");
     assert_eq!(filtered[1].id, "3");
     assert_eq!(filtered[2].id, "4");
+    assert_eq!(filtered[3].id, "6");
 }
 
 #[test]

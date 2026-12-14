@@ -183,7 +183,15 @@ pub fn is_antigravity_target(t: &CdpTarget) -> bool {
     if t.target_type != "page" && !is_ext_iframe {
         return false;
     }
+    let is_agy_http = t.url.starts_with("http://127.0.0.1:")
+        && (t.title == "Antigravity"
+            || t.title.ends_with(" - Antigravity")
+            || t.title.starts_with("127.0.0.1:")
+            || t.url.contains("/c/")
+            || t.url.contains("#t=")
+            || t.url.contains("?project="));
     t.url.starts_with("https://127.0.0.1:")
+        || is_agy_http
         || t.url.contains("workbench")
         || t.url.contains("launchpad")
         || t.url.starts_with("vscode-file://")
